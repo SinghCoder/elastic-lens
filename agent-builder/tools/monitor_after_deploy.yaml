@@ -1,0 +1,46 @@
+version: "1"
+name: monitor_after_deploy
+description: Monitor a function's error rate after deployment to verify a fix worked.
+enabled: true
+inputs:
+  service_name:
+    type: string
+    description: The service to monitor
+  function_name:
+    type: string
+    description: The function to monitor
+triggers:
+  - type: manual
+
+steps:
+  # Step 1: Get baseline error rate (last 1 hour)
+  - name: get_baseline
+    type: elasticsearch.esql
+    with:
+      query: |
+        FROM apm_transactions
+        | WHERE service.name == "{{ inputs.service_name }}"
+          AND transaction.name == "{{ inputs.function_name }}"
+          AND @timestamp >= NOW() - 1 hour
+        | EVAL is_error = CASE(transaction.result == "failure", 1, 0)
+        | STATS total = COUNT(*), errors = SUM(is_error)
+        | EVAL error_rate = ROUND(errors / total * 100, 2)
+
+  # Step 2: Ask agent to analyze
+  - name: analyze
+    type: ai.agent
+    with:
+      agent_id: "elastic-lens-agent"
+      message: |
+        A deployment was just made to {{ inputs.service_name }}/{{ inputs.function_name }}.
+        Current error rate in the last hour: {{ steps.get_baseline.output }}.
+        Analyze whether the error rate looks healthy compared to the SLA.
+        If error rate is above 1%, recommend a rollback.
+
+  # Step 3: Output result
+  - name: report
+    type: console
+    with:
+      message: |
+        Post-deployment monitoring report:
+        {{ steps.analyze.output }}

@@ -1,0 +1,18 @@
+{
+  "settings": { "index.mode": "lookup" },
+  "mappings": {
+    "properties": {
+      "service.name":          { "type": "keyword" },
+      "incident_id":           { "type": "keyword" },
+      "severity":              { "type": "keyword" },
+      "title":                 { "type": "text" },
+      "root_cause":            { "type": "text" },
+      "caused_by_deployment":  { "type": "keyword" },
+      "started_at":            { "type": "date" },
+      "resolved_at":           { "type": "date" },
+      "duration_minutes":      { "type": "integer" },
+      "impacted_customers":    { "type": "integer" },
+      "postmortem_url":        { "type": "keyword" }
+    }
+  }
+}

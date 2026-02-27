@@ -1,0 +1,20 @@
+{
+  "mappings": {
+    "_meta": {
+      "description": "APM transaction data for backend services. Contains timing, status, and request details for every function/endpoint invocation. Use this for questions about performance, call volume, error rates, and latency patterns. JOIN field 'service.name' links to services_lookup."
+    },
+    "properties": {
+      "@timestamp":              { "type": "date" },
+      "service.name":            { "type": "keyword" },
+      "transaction.name":        { "type": "keyword" },
+      "transaction.duration.us": { "type": "long" },
+      "transaction.result":      { "type": "keyword" },
+      "trace.id":                { "type": "keyword" },
+      "http.request.method":     { "type": "keyword" },
+      "url.path":                { "type": "keyword" },
+      "http.response.status_code": { "type": "integer" },
+      "source.environment":      { "type": "keyword" },
+      "labels.version":          { "type": "keyword" }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "kibana": {
+    "url": "https://YOUR_PROJECT_ID.kb.us-central1.gcp.elastic.cloud",
+    "apiKey": "YOUR_API_KEY"
+  },
+  "agentId": "elastic-lens-agent",
+  "serviceMappings": {
+    "src/checkout/**": {
+      "service": "checkout-service",
+      "functions": {
+        "processPayment": { "file": "processPayment.ts", "export": "processPayment" },
+        "validateCart": { "file": "validateCart.ts", "export": "validateCart" },
+        "calculateTax": { "file": "calculateTax.ts", "export": "calculateTax" }
+      }
+    },
+    "src/users/**": {
+      "service": "user-service",
+      "functions": {
+        "getUser": { "file": "getUser.ts", "export": "getUser" },
+        "updateProfile": { "file": "updateProfile.ts", "export": "updateProfile" }
+      }
+    },
+    "src/inventory/**": {
+      "service": "inventory-service",
+      "functions": {
+        "checkStock": { "file": "checkStock.ts", "export": "checkStock" },
+        "reserveItems": { "file": "reserveItems.ts", "export": "reserveItems" }
+      }
+    }
+  },
+  "thresholds": {
+    "errorRateWarning": 1.0,
+    "errorRateCritical": 5.0,
+    "latencyWarningMultiplier": 1.5,
+    "minCallsForRelevance": 100
+  },
+  "refreshIntervalSeconds": 300
+}

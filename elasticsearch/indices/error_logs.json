@@ -1,0 +1,20 @@
+{
+  "mappings": {
+    "_meta": {
+      "description": "Application error logs with detailed messages and stack traces. Use semantic search on error.message to find similar errors. JOIN field 'service.name' links to services_lookup. 'trace.id' can correlate with apm_transactions."
+    },
+    "properties": {
+      "@timestamp":       { "type": "date" },
+      "service.name":     { "type": "keyword" },
+      "function.name":    { "type": "keyword" },
+      "file.path":        { "type": "keyword" },
+      "file.line":        { "type": "integer" },
+      "error.type":       { "type": "keyword" },
+      "error.message":    { "type": "text", "fields": { "keyword": { "type": "keyword" } } },
+      "error.stack_trace": { "type": "text" },
+      "trace.id":         { "type": "keyword" },
+      "labels.version":   { "type": "keyword" },
+      "error.severity":   { "type": "keyword" }
+    }
+  }
+}

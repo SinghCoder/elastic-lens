@@ -1,0 +1,68 @@
+{
+  "name": "elastic-lens",
+  "displayName": "Elastic Lens",
+  "description": "Production-aware AI coding — see error rates, latency, deployment history, and incident context right in your IDE, powered by Elasticsearch Agent Builder.",
+  "version": "0.1.0",
+  "publisher": "elastic-lens",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "activationEvents": ["workspaceContains:.elastic-lens.json"],
+  "main": "./dist/extension.js",
+  "icon": "resources/icon.png",
+  "contributes": {
+    "commands": [
+      {
+        "command": "elastic-lens.showDetails",
+        "title": "Elastic Lens: Show Production Details"
+      },
+      {
+        "command": "elastic-lens.refresh",
+        "title": "Elastic Lens: Refresh Metrics"
+      },
+      {
+        "command": "elastic-lens.askAgent",
+        "title": "Elastic Lens: Ask About This Function"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "elastic-lens",
+          "title": "Elastic Lens",
+          "icon": "$(telescope)"
+        }
+      ]
+    },
+    "views": {
+      "elastic-lens": [
+        {
+          "type": "webview",
+          "id": "elastic-lens.sidebar",
+          "name": "Production Lens"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Elastic Lens",
+      "properties": {
+        "elasticLens.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable Elastic Lens production annotations"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0",
+    "eslint": "^8.0.0"
+  }
+}

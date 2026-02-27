@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "elastic-lens": {
+      "command": "npx",
+      "args": [
+        "mcp-remote",
+        "https://YOUR_KIBANA_URL/api/agent_builder/mcp",
+        "--header",
+        "Authorization:ApiKey YOUR_API_KEY"
+      ]
+    }
+  }
+}

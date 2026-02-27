@@ -1,0 +1,15 @@
+{
+  "settings": { "index.mode": "lookup" },
+  "mappings": {
+    "properties": {
+      "service.name":      { "type": "keyword" },
+      "version":           { "type": "keyword" },
+      "deployed_at":       { "type": "date" },
+      "deployed_by":       { "type": "keyword" },
+      "commit_sha":        { "type": "keyword" },
+      "change_summary":    { "type": "text" },
+      "files_changed":     { "type": "integer" },
+      "rollback_version":  { "type": "keyword" }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "lens.get_deployment_history",
+  "type": "esql",
+  "description": "Retrieves the most recent deployment information for a specific service. Use when the user asks about recent changes, what was deployed, who deployed it, or deployment history.",
+  "tags": ["production", "deployments"],
+  "configuration": {
+    "query": "FROM deployments_lookup\n| WHERE service.name == ?service_name\n| KEEP service.name, version, deployed_at, deployed_by, commit_sha, change_summary, files_changed\n| SORT deployed_at DESC\n| LIMIT 5",
+    "params": {
+      "service_name": {
+        "type": "string",
+        "description": "The service name (e.g., \"checkout-service\")"
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "lens.get_function_metrics",
+  "type": "esql",
+  "description": "Retrieves production performance metrics for a specific function or transaction. Use when the user asks about error rates, latency, call volume, or general health of a function. Returns avg/p99 latency, error rate, and total calls.",
+  "tags": ["production", "apm", "metrics"],
+  "configuration": {
+    "query": "FROM apm_transactions\n| WHERE transaction.name == ?function_name\n    AND @timestamp >= ?since\n| EVAL is_error = CASE(transaction.result == \"failure\", 1, 0)\n| STATS\n    total_calls = COUNT(*),\n    errors = SUM(is_error),\n    avg_latency_ms = AVG(transaction.duration.us) / 1000,\n    p99_latency_ms = PERCENTILE(transaction.duration.us, 99) / 1000,\n    min_ts = MIN(@timestamp),\n    max_ts = MAX(@timestamp)\n    BY service.name\n| EVAL error_rate_pct = ROUND(errors * 100.0 / total_calls, 2)\n| LOOKUP JOIN services_lookup ON service.name\n| KEEP service.name, total_calls, errors, error_rate_pct, avg_latency_ms, p99_latency_ms, team, criticality, sla_p99_ms\n| LIMIT 10",
+    "params": {
+      "function_name": {
+        "type": "string",
+        "description": "The function or transaction name (e.g., \"processPayment\")"
+      },
+      "since": {
+        "type": "date",
+        "description": "Start time for analysis window",
+        "optional": true,
+        "defaultValue": "2026-01-18T00:00:00Z"
+      }
+    }
+  }
+}

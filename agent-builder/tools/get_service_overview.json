@@ -1,0 +1,21 @@
+{
+  "id": "lens.get_service_overview",
+  "type": "esql",
+  "description": "Retrieves a health overview for all functions/transactions within a service. Use when the user asks about overall service health, which functions are problematic, or for a summary of all endpoints.",
+  "tags": ["production", "service", "health"],
+  "configuration": {
+    "query": "FROM apm_transactions\n| WHERE service.name == ?service_name AND @timestamp >= ?since\n| EVAL is_error = CASE(transaction.result == \"failure\", 1, 0)\n| STATS\n    total_calls = COUNT(*),\n    errors = SUM(is_error),\n    avg_latency_ms = AVG(transaction.duration.us) / 1000,\n    p99_latency_ms = PERCENTILE(transaction.duration.us, 99) / 1000\n    BY transaction.name\n| EVAL error_rate_pct = ROUND(errors * 100.0 / total_calls, 2)\n| SORT error_rate_pct DESC\n| LIMIT 20",
+    "params": {
+      "service_name": {
+        "type": "string",
+        "description": "The service name"
+      },
+      "since": {
+        "type": "date",
+        "description": "Analysis window start",
+        "optional": true,
+        "defaultValue": "2026-01-18T00:00:00Z"
+      }
+    }
+  }
+}

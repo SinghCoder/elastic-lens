@@ -1,0 +1,9 @@
+{
+  "id": "lens.search_errors",
+  "type": "index_search",
+  "description": "Searches error logs using natural language. Use when the user asks about specific errors, error patterns, what's causing failures, or wants to find similar errors. Supports semantic search — the user can describe errors in their own words and it will find matches even with different wording.",
+  "tags": ["production", "errors", "search"],
+  "configuration": {
+    "pattern": "error_logs"
+  }
+}

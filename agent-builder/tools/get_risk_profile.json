@@ -1,0 +1,21 @@
+{
+  "id": "lens.get_risk_profile",
+  "type": "esql",
+  "description": "Generates a risk profile for a function by correlating performance metrics with deployment history and past incidents. Use when the user asks about safety of changing code, risk assessment, or 'should I refactor this'. Returns metrics enriched with deployment context and incident history.",
+  "tags": ["production", "risk", "safety"],
+  "configuration": {
+    "query": "FROM apm_transactions\n| WHERE transaction.name == ?function_name AND @timestamp >= ?since\n| EVAL is_error = CASE(transaction.result == \"failure\", 1, 0)\n| STATS\n    total_calls = COUNT(*),\n    errors = SUM(is_error),\n    avg_latency_ms = AVG(transaction.duration.us) / 1000,\n    p99_latency_ms = PERCENTILE(transaction.duration.us, 99) / 1000\n    BY service.name\n| EVAL error_rate_pct = ROUND(errors * 100.0 / total_calls, 2)\n| LOOKUP JOIN services_lookup ON service.name\n| LOOKUP JOIN deployments_lookup ON service.name\n| LOOKUP JOIN incidents_lookup ON service.name\n| KEEP service.name, total_calls, error_rate_pct, avg_latency_ms, p99_latency_ms,\n       criticality, team, sla_p99_ms,\n       version, deployed_at, deployed_by, change_summary,\n       incident_id, severity, title, root_cause, caused_by_deployment, duration_minutes\n| LIMIT 20",
+    "params": {
+      "function_name": {
+        "type": "string",
+        "description": "The function or transaction name"
+      },
+      "since": {
+        "type": "date",
+        "description": "Analysis window start",
+        "optional": true,
+        "defaultValue": "2026-01-18T00:00:00Z"
+      }
+    }
+  }
+}

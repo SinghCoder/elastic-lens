@@ -1,0 +1,10 @@
+[project]
+name = "elastic-lens-scripts"
+version = "0.1.0"
+description = "Data generation and verification scripts for Elastic Lens"
+requires-python = ">=3.9"
+dependencies = [
+    "elasticsearch>=8.0.0",
+    "faker>=20.0.0",
+    "python-dotenv>=1.0.0",
+]

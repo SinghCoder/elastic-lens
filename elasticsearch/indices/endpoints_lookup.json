@@ -1,0 +1,16 @@
+{
+  "settings": { "index.mode": "lookup" },
+  "mappings": {
+    "properties": {
+      "url.path":           { "type": "keyword" },
+      "service.name":       { "type": "keyword" },
+      "function.name":      { "type": "keyword" },
+      "http.method":        { "type": "keyword" },
+      "consumers":          { "type": "keyword" },
+      "calls_per_day":      { "type": "long" },
+      "is_public":          { "type": "boolean" },
+      "rate_limit":         { "type": "integer" },
+      "deprecated":         { "type": "boolean" }
+    }
+  }
+}

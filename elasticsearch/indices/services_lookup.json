@@ -1,0 +1,15 @@
+{
+  "settings": { "index.mode": "lookup" },
+  "mappings": {
+    "properties": {
+      "service.name":     { "type": "keyword" },
+      "team":             { "type": "keyword" },
+      "criticality":      { "type": "keyword" },
+      "sla_p99_ms":       { "type": "integer" },
+      "on_call":          { "type": "keyword" },
+      "description":      { "type": "text" },
+      "repository_url":   { "type": "keyword" },
+      "last_reviewed":    { "type": "date" }
+    }
+  }
+}
